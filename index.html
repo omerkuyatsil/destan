@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destan Karakterleri | Edebi Tasvir ve Görsel Sergi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <button type="button" id="btn-home" class="brand-button" title="Sergi Kataloğuna Dön">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9"></polygon>
+        <circle cx="12" cy="12" r="2"></circle>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">Destan Karakterleri</span>
+        <span class="brand-sub">TÜBİTAK 2204-A · Edebi Rekonstrüksiyon Sergisi</span>
+      </span>
+    </button>
+
+    <nav class="topbar-nav" aria-label="Sergi Durumu ve Araçlar">
+      <div class="topbar-stat" title="Ok, Yay ve Sancak Durumu">
+        <span class="stat-pill">Ok <strong id="ui-arrows">0/20</strong></span>
+        <span class="stat-sep" aria-hidden="true">·</span>
+        <span class="stat-pill">Yay <strong id="ui-bows" class="text-gold">0/4</strong></span>
+        <span id="ui-sancak-badge" class="stat-sancak"></span>
+      </div>
+
+      <button type="button" id="btn-archive" class="nav-link">
+        <span>Bilgi Arşivi</span>
+        <span id="ui-archive-count" class="nav-count" hidden>0/20</span>
+      </button>
+
+      <span class="topbar-divider" aria-hidden="true"></span>
+
+      <button type="button" id="btn-session" class="nav-link nav-link-subtle" title="Saha deneyi katılımcı kodu">
+        <span>Oturum:</span>
+        <strong id="ui-participant">Misafir</strong>
+      </button>
+
+      <button type="button" id="btn-sound-toggle" class="icon-toggle" title="Ses Efektlerini Aç/Kapat" aria-pressed="true">
+        <svg id="icon-sound-on" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="icon-sound-off" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" hidden aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="app-root" class="app-root">
+    <!-- SAHNE 1: SERGİ KATALOĞU (4 KARIŞIK BÖLÜM / 4 YAY) -->
+    <section id="view-atlas" class="view view-atlas is-active" aria-labelledby="atlas-heading">
+      <div class="catalog-container">
+        <header class="catalog-hero">
+          <div class="catalog-hero-main">
+            <p class="eyebrow">BİRİNCİL METİN TASVİRLERİNDEN GÖRSEL ÇÖZÜMLEME</p>
+            <h1 id="atlas-heading" class="catalog-title">Dört Yay, Yirmi Türk Destan Kahramanı</h1>
+            <p class="catalog-lead">
+              Altı Türk destan dairesinden derlenen 20 kahraman tasviri, her oturum için 4 karışık bölüme ayrılmıştır.
+              Her doğru eşleştirme bir <strong>Ok</strong> kazandırır; 5 Ok ile bir <strong>Yay</strong> mühürlenir,
+              4 Yay sonunda <strong>Sancak</strong> kazanılarak devlet kurma hakkı elde edilir. Yanlış seçimde bölüm başına dönülür.
+            </p>
+          </div>
+
+          <div class="catalog-summary">
+            <div class="summary-row">
+              <span class="summary-label">KÜLLİYAT HAKİMİYETİ</span>
+              <span id="ui-mastered-text" class="summary-value">0 / 20 Ok (0 / 4 Yay)</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ui-mastered-bar">
+              <div class="progress-fill" id="ui-mastered-fill"></div>
+            </div>
+            <div class="summary-meta-row">
+              <p class="summary-foot">En yüksek seri: <strong id="ui-best-streak">0</strong></p>
+              <p id="ui-state-pill" class="summary-foot" hidden>Devlet: <strong id="ui-state-name"></strong></p>
+            </div>
+          </div>
+        </header>
+
+        <div id="campaign-list" class="catalog-list" role="list"></div>
+      </div>
+    </section>
+
+    <!-- SAHNE 2: ÇÖZÜMLEME SALONU -->
+    <section id="view-arena" class="view view-arena" aria-hidden="true">
+      <div class="arena-bar">
+        <button type="button" id="btn-back-atlas" class="arena-back">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="M12 19l-7-7 7-7"></path>
+          </svg>
+          <span>Sergi Kataloğu</span>
+        </button>
+
+        <div class="arena-center">
+          <span id="arena-campaign-title" class="arena-title">I. Bölüm · I. Yay</span>
+          <div id="arena-dots" class="step-dots" aria-label="Bölüm ilerlemesi"></div>
+        </div>
+
+        <div class="arena-meta">
+          <span>Ok <strong id="arena-step-text">1 / 5</strong></span>
+          <span class="stat-sep" aria-hidden="true">·</span>
+          <span>Seri <strong id="arena-streak-text" class="text-gold">0</strong></span>
+        </div>
+      </div>
+
+      <div class="arena-stage">
+        <!-- ORTALI EDEBİ METİN BLOĞU -->
+        <article id="text-stage" class="arena-reading">
+          <div class="character-kicker">
+            <span id="q-circle" class="kicker-circle">DESTAN DAİRESİ</span>
+            <h2 id="q-char-name" class="kicker-char">Kahraman Adı</h2>
+          </div>
+
+          <blockquote class="quote-frame">
+            <p id="q-quote" class="quote-text"></p>
+          </blockquote>
+
+          <!-- ARKAİK SÖZLÜK KENAR NOTU -->
+          <div id="glossary-box" class="marginalia-box" hidden aria-live="polite">
+            <div class="marginalia-head">
+              <span id="glossary-term" class="marginalia-term"></span>
+              <button type="button" id="btn-close-glossary" class="marginalia-close">Kapat</button>
+            </div>
+            <p id="glossary-def" class="marginalia-def"></p>
+          </div>
+
+          <p id="q-attributes" class="attr-inline"></p>
+
+          <!-- HATA ANALİZİ -->
+          <div id="feedback-box" class="feedback-box" hidden aria-live="assertive">
+            <div class="feedback-copy">
+              <span id="feedback-type" class="feedback-badge">SAPMA</span>
+              <p id="feedback-message" class="feedback-message"></p>
+            </div>
+            <button type="button" id="btn-reset-campaign" class="btn btn-crimson btn-sm">
+              Bölüm Başına Dön
+            </button>
+          </div>
+
+        </article>
+
+        <!-- 4 YAN YANA MÜZE KARTLARI -->
+        <div class="arena-gallery">
+          <p id="gallery-prompt-text" class="touch-prompt"></p>
+          <div id="choices-grid" class="choices-row" role="group" aria-label="Portre seçenekleri"></div>
+        </div>
+      </div>
+
+      <footer class="citation-footer">
+        <span id="q-citation" class="citation-text"></span>
+      </footer>
+    </section>
+
+    <!-- SAHNE 3: BÖLÜM ZAFERİ (YAY KAZANIMI) -->
+    <section id="view-victory" class="view view-victory" aria-hidden="true">
+      <div class="victory-card">
+        <p class="eyebrow">BÖLÜM MÜHÜRLENDİ · 5 OK TAMAMLANDI</p>
+        <h2 id="victory-title" class="victory-title">I. Yay Kazanıldı</h2>
+        <p id="victory-subtitle" class="victory-subtitle"></p>
+
+        <div class="relic-showcase">
+          <div class="relic-seal" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3">
+              <path d="M10 38C24 38 38 24 38 10"></path>
+              <line x1="10" y1="38" x2="38" y2="10"></line>
+              <polygon points="38 10 31 12 36 17"></polygon>
+            </svg>
+          </div>
+          <div class="relic-info">
+            <span class="relic-kicker">KAZANILAN SEMBOLLÜK EMANET</span>
+            <h3 id="victory-relic-name" class="relic-name"></h3>
+            <p id="victory-relic-desc" class="relic-desc"></p>
+          </div>
+        </div>
+
+        <div class="victory-actions">
+          <button type="button" id="btn-next-chapter" class="btn btn-bronze">Sonraki Bölüme Geç →</button>
+          <button type="button" id="btn-victory-atlas" class="btn btn-outline">Sergi Kataloğuna Dön</button>
+          <button type="button" id="btn-victory-archive" class="btn btn-outline">Bilgi Arşivini Gör</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAHNE 4: FİNAL SANCAK, DEVLET KURMA VE TOPLU KÜLLİYAT ARŞİVİ -->
+    <section id="view-sancak" class="view view-sancak" aria-hidden="true">
+      <div class="sancak-container">
+        <div class="sancak-hero">
+          <div class="sancak-emblem" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4">
+              <line x1="18" y1="6" x2="18" y2="58"></line>
+              <polygon points="18 10 52 18 42 26 52 34 18 42"></polygon>
+              <circle cx="18" cy="6" r="2.5"></circle>
+            </svg>
+          </div>
+          <div class="sancak-hero-copy">
+            <p class="eyebrow">4 YAY TAMAMLANDI · HAKANLIK ZİRVESİ</p>
+            <h1 class="sancak-title">Sancak Kazanıldı — Kendi Devletini Kur</h1>
+            <p class="sancak-lead">
+              20 Türk destan kahramanının tamamını hatasız çözümleyerek 4 Yay'ı birleştirdiniz ve devletin sembolü olan
+              <strong>Sancağı</strong> elde ettiniz. Aşağıda kendi devletinize isim verebilir, esinlenmek için tüm kahraman ve
+              destan bilgi kartlarını inceleyebilirsiniz.
+            </p>
+          </div>
+        </div>
+
+        <div class="state-builder-card">
+          <form id="state-form" class="state-form">
+            <label for="input-state-name" class="field-label">DEVLETİNİZİN ADI (TÜRK TARİHİ VE DESTANLARINDAN ESİNLENEREK)</label>
+            <div class="state-input-row">
+              <input id="input-state-name" type="text" class="field-input" maxlength="48" placeholder="Örn: Büyük Oğuz İli, Kutluk Kağanlığı, Karahanlı İlim Devleti..." autocomplete="off">
+              <button type="submit" class="btn btn-bronze">Devleti Mühürle</button>
+            </div>
+          </form>
+          <p id="state-saved-msg" class="state-saved-msg" hidden></p>
+        </div>
+
+        <div class="sancak-actions-bar">
+          <h2 class="archive-section-title">Tüm Kahramanlar ve Destan Bilgileri (Toplu Arşiv)</h2>
+          <div class="sancak-btns">
+            <button type="button" id="btn-sancak-atlas" class="btn btn-outline btn-sm">Sergi Kataloğuna Dön</button>
+          </div>
+        </div>
+
+        <div id="sancak-epic-chips" class="epic-filter-bar"></div>
+        <div id="sancak-epics-grid" class="epics-archive-grid"></div>
+        <div id="sancak-cards-grid" class="cards-archive-grid"></div>
+      </div>
+    </section>
+
+    <!-- SAHNE 5: HER ZAMAN ERİŞİLEBİLEN BİLGİ ARŞİVİ -->
+    <section id="view-archive" class="view view-archive" aria-hidden="true">
+      <div class="archive-container">
+        <header class="archive-header">
+          <div>
+            <p class="eyebrow">AÇILAN KAHRAMAN KARTLARI VE DESTAN ÖZETLERİ</p>
+            <h1 class="archive-title">Destan Külliyatı Bilgi Arşivi</h1>
+            <p id="archive-subtitle" class="archive-lead"></p>
+          </div>
+          <div class="archive-header-actions">
+            <button type="button" id="btn-archive-sancak" class="btn btn-bronze btn-sm" hidden>Sancak ve Devlet Ekranına Git</button>
+            <button type="button" id="btn-archive-back" class="btn btn-outline btn-sm">Sergi Kataloğuna Dön</button>
+          </div>
+        </header>
+
+        <div id="archive-epic-chips" class="epic-filter-bar"></div>
+        <div id="archive-epics-grid" class="epics-archive-grid"></div>
+        <div id="archive-cards-grid" class="cards-archive-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ZAFER GEÇİŞ VİDEOSU KATMANI (transition.mp4) -->
+  <div id="transition-overlay" class="transition-overlay" hidden aria-hidden="true">
+    <video id="transition-video" class="transition-video" playsinline preload="auto">
+      <source src="files/transition.mp4" type="video/mp4">
+    </video>
+    <div class="transition-hud">
+      <span id="transition-caption" class="transition-caption">BÖLÜM MÜHÜRLENİYOR</span>
+      <button type="button" id="btn-skip-video" class="btn btn-dark-ghost btn-sm">Geç →</button>
+    </div>
+  </div>
+
+  <!-- SAHA DENEYİ OTURUM PENCERESİ -->
+  <div id="session-modal" class="modal-overlay" hidden aria-hidden="true">
+    <div class="modal-backdrop" id="session-backdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="session-modal-title">
+      <div class="modal-head">
+        <h2 id="session-modal-title" class="modal-title">Saha Deneyi Oturumu</h2>
+        <button type="button" id="btn-close-session" class="btn btn-outline btn-sm">Kapat</button>
+      </div>
+      <p class="modal-desc">
+        Aynı cihazda birden fazla öğrenci test ediliyorsa katılımcı kodunu girin. Telemetri kayıtları bu kodla etiketlenir.
+      </p>
+      <form id="session-form" class="session-form">
+        <label for="input-participant" class="field-label">Katılımcı Kodu</label>
+        <input id="input-participant" type="text" class="field-input" maxlength="32" placeholder="Örn: OGR-01" autocomplete="off">
+        <label class="checkbox-row">
+          <input type="checkbox" id="chk-reset-progress">
+          <span>Yeni katılımcı için ilerlemeyi sıfırla ve 20 tasviri yeniden rastgele karıştır (telemetri logları korunur)</span>
+        </label>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-bronze">Oturumu Güncelle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MERKEZİ KAHRAMAN BİLGİ KARTI MODALI -->
+  <div id="knowledge-modal" class="modal-overlay knowledge-modal-overlay" hidden aria-hidden="true">
+    <div class="modal-backdrop knowledge-backdrop" id="knowledge-backdrop"></div>
+    <div class="knowledge-modal-card" role="dialog" aria-modal="true" aria-labelledby="kc-title">
+      <div class="knowledge-modal-head">
+        <div class="knowledge-badges">
+          <span id="kc-status-badge" class="success-badge">DOĞRU EŞLEŞTİRME · +1 OK KAZANILDI</span>
+          <span id="kc-epic-tag" class="epic-pill"></span>
+        </div>
+        <button type="button" id="btn-close-knowledge" class="btn btn-outline btn-sm" hidden>Kapat</button>
+      </div>
+
+      <div class="knowledge-modal-body">
+        <button type="button" id="kc-photo-btn" class="knowledge-photo-wrap" title="Fotoğrafı büyütmek için tıklayın">
+          <img id="kc-img" class="knowledge-modal-img" src="" alt="">
+          <span class="knowledge-zoom-hint">Büyüt</span>
+        </button>
+        <div class="knowledge-modal-copy">
+          <h2 id="kc-title" class="knowledge-modal-title"></h2>
+          <p id="kc-text" class="knowledge-modal-text"></p>
+        </div>
+      </div>
+
+      <div id="kc-epic-panel" class="epic-info-panel" hidden>
+        <span id="kc-epic-heading" class="epic-info-heading"></span>
+        <p id="kc-epic-summary" class="epic-info-summary"></p>
+      </div>
+
+      <div class="knowledge-actions">
+        <button type="button" id="btn-toggle-epic-info" class="btn btn-outline btn-sm">
+          Destan ile İlgili Bilgi Al
+        </button>
+        <button type="button" id="btn-next-question" class="btn btn-bronze btn-sm">
+          Sonraki Tasvir →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BÜYÜK FOTOĞRAF GÖRÜNTÜLEYİCİ (LIGHTBOX) -->
+  <div id="photo-lightbox" class="lightbox-overlay" hidden aria-hidden="true">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-frame" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+      <button type="button" id="btn-close-lightbox" class="btn btn-dark-ghost btn-sm lightbox-close">Kapat (Esc)</button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script defer src="js/corpus.js"></script>
+  <script defer src="js/telemetry.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
